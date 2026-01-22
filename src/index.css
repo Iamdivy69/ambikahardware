@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,111 +6,83 @@
 
 @layer base {
   :root {
-    --background: 43 23% 93%;
-    --foreground: 220 15% 12%;
+    /* Base Colors - Midnight Atelier (Light Mode - Cream/Paper) */
+    --background: 30 20% 98%;
+    /* Cream White */
+    --foreground: 222 47% 11%;
+    /* Deep Navy */
 
     --card: 0 0% 100%;
-    --card-foreground: 220 15% 12%;
+    --card-foreground: 222 47% 11%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 220 15% 12%;
+    --popover-foreground: 222 47% 11%;
 
-    --primary: 220 15% 12%;
-    --primary-foreground: 40 20% 96%;
+    --primary: 222 47% 11%;
+    --primary-foreground: 210 40% 98%;
 
-    --secondary: 35 30% 90%;
-    --secondary-foreground: 220 15% 12%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222 47% 11%;
 
-    --muted: 35 15% 88%;
-    --muted-foreground: 220 10% 45%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215 16% 47%;
 
-    --accent: 25 95% 53%;
-    --accent-foreground: 220 15% 12%;
+    --accent: 35 100% 50%;
+    /* Vibrant Amber */
+    --accent-foreground: 222 47% 11%;
+    /* Deep Navy on Amber */
 
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
 
-    --border: 35 15% 85%;
-    --input: 35 15% 85%;
-    --ring: 25 95% 53%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222 47% 11%;
 
-    --radius: 0.5rem;
+    --radius: 0.75rem;
 
-    /* Custom tokens - Industrial palette */
-    --slate: 220 15% 18%;
-    --slate-light: 220 10% 35%;
-    --charcoal: 220 12% 8%;
-    --rust: 20 85% 50%;
-    --rust-dark: 15 80% 40%;
-    --amber: 38 95% 55%;
-    --amber-glow: 42 100% 65%;
-    --cream: 45 40% 96%;
-    --steel: 220 8% 75%;
-    --whatsapp: 142 70% 45%;
-    --success: 142 70% 45%;
+    /* Custom Gradients & Tokens */
+    --gradient-hero: linear-gradient(135deg, hsl(222 47% 11%) 0%, hsl(217 33% 17%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(35 100% 50%) 0%, hsl(14 100% 57%) 100%);
+    --gradient-glass: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%);
 
-    /* Industrial gradients */
-    --gradient-hero: linear-gradient(135deg, hsl(220 15% 12%) 0%, hsl(220 12% 18%) 50%, hsl(25 30% 20%) 100%);
-    --gradient-accent: linear-gradient(135deg, hsl(25 95% 53%) 0%, hsl(38 95% 55%) 100%);
-    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(35 20% 97%) 100%);
-    --gradient-steel: linear-gradient(135deg, hsl(220 8% 85%) 0%, hsl(220 8% 70%) 100%);
-
-    /* Dramatic shadows */
-    --shadow-sm: 0 2px 8px -2px hsl(220 15% 12% / 0.1);
-    --shadow-md: 0 12px 32px -8px hsl(220 15% 12% / 0.15);
-    --shadow-lg: 0 24px 64px -16px hsl(220 15% 12% / 0.2);
-    --shadow-card: 0 4px 24px -4px hsl(220 15% 12% / 0.08);
-    --shadow-accent: 0 8px 32px -4px hsl(25 95% 53% / 0.35);
-
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --shadow-soft: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+    --shadow-glow: 0 0 20px rgba(245, 158, 11, 0.3);
   }
 
   .dark {
-    --background: 220 15% 8%;
-    --foreground: 40 20% 96%;
+    /* Midnight Atelier (Dark Mode - Default) */
+    --background: 222 47% 8%;
+    /* Very Deep Blue */
+    --foreground: 210 40% 98%;
 
-    --card: 220 12% 12%;
-    --card-foreground: 40 20% 96%;
+    --card: 222 47% 10%;
+    --card-foreground: 210 40% 98%;
 
-    --popover: 220 12% 12%;
-    --popover-foreground: 40 20% 96%;
+    --popover: 222 47% 10%;
+    --popover-foreground: 210 40% 98%;
 
-    --primary: 40 20% 96%;
-    --primary-foreground: 220 15% 8%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 222 47% 11%;
 
-    --secondary: 220 10% 18%;
-    --secondary-foreground: 40 20% 96%;
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
 
-    --muted: 220 10% 20%;
-    --muted-foreground: 220 8% 55%;
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
 
-    --accent: 25 95% 53%;
-    --accent-foreground: 220 15% 8%;
+    --accent: 35 100% 55%;
+    /* Luminous Amber */
+    --accent-foreground: 222 47% 10%;
 
-    --destructive: 0 62% 50%;
-    --destructive-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
 
-    --border: 220 10% 20%;
-    --input: 220 10% 20%;
-    --ring: 25 95% 53%;
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --ring: 212.7 26.8% 83.9%;
 
-    --gradient-hero: linear-gradient(135deg, hsl(220 15% 6%) 0%, hsl(220 12% 10%) 50%, hsl(25 25% 12%) 100%);
-
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --gradient-hero: linear-gradient(135deg, hsl(222 47% 8%) 0%, hsl(222 47% 12%) 100%);
   }
 }
 
@@ -120,36 +92,21 @@
   }
 
   body {
-    @apply bg-background text-foreground font-body antialiased;
-    overflow-x: hidden;
+    @apply bg-background text-foreground font-body antialiased selection:bg-accent selection:text-accent-foreground;
   }
 
+  /* Typography overrides */
   h1,
   h2,
   h3,
   h4,
   h5,
   h6 {
-    @apply font-display uppercase tracking-wider;
-  }
-}
-
-@layer components {
-  .industrial-border {
-    @apply relative;
+    @apply font-display tracking-tight text-balance;
   }
 
-  .industrial-border::before {
-    content: '';
-    @apply absolute -left-4 top-0 bottom-0 w-1 bg-accent;
-  }
-
-  .diagonal-slice {
-    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 3rem), 0 100%);
-  }
-
-  .diagonal-slice-reverse {
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 3rem));
+  h1 {
+    @apply font-extrabold;
   }
 }
 
@@ -159,45 +116,23 @@
     background-image: var(--gradient-accent);
   }
 
-  .bg-gradient-hero {
-    background-image: var(--gradient-hero);
+  .glass-panel {
+    @apply bg-card/60 backdrop-blur-xl border border-white/10 shadow-lg;
   }
 
-  .bg-gradient-accent {
-    background-image: var(--gradient-accent);
+  .animate-delay-100 {
+    animation-delay: 100ms;
   }
 
-  .shadow-card {
-    box-shadow: var(--shadow-card);
+  .animate-delay-200 {
+    animation-delay: 200ms;
   }
 
-  .shadow-elevated {
-    box-shadow: var(--shadow-md);
+  .animate-delay-300 {
+    animation-delay: 300ms;
   }
 
-  .shadow-accent {
-    box-shadow: var(--shadow-accent);
-  }
-
-  /* Industrial grid pattern */
-  .grid-pattern {
-    background-image:
-      linear-gradient(hsl(var(--border)) 1px, transparent 1px),
-      linear-gradient(90deg, hsl(var(--border)) 1px, transparent 1px);
-    background-size: 40px 40px;
-  }
-
-  /* Animated underline */
-  .link-underline {
-    @apply relative;
-  }
-
-  .link-underline::after {
-    content: '';
-    @apply absolute bottom-0 left-0 w-full h-0.5 bg-accent origin-left scale-x-0 transition-transform duration-300;
-  }
-
-  .link-underline:hover::after {
-    @apply scale-x-100;
+  .animate-delay-500 {
+    animation-delay: 500ms;
   }
 }

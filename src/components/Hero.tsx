@@ -1,404 +1,199 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Phone, MessageCircle, Wrench, ChevronRight, CheckCircle2, ShoppingCart } from 'lucide-react';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { storeInfo } from '@/lib/data';
-import { useProducts } from '@/context/ProductContext';
-import { useCart } from '@/context/CartContext';
-import { toast } from 'sonner';
 
 export const Hero = () => {
     const [currentSlide, setCurrentSlide] = useState(0);
-    const { addToCart } = useCart();
-    const { products } = useProducts();
 
-    // Find products
-    const roffProduct = products.find(p => p.id === 'roff-t01');
-    const fevicolProduct = products.find(p => p.id === 'fevicol-sh');
-    const drFixitProduct = products.find(p => p.id === 'dr-fixit-201');
+    // Slide config
+    const SLIDES_COUNT = 6;
 
     useEffect(() => {
-        // Slide 0 (Main): 2s
-        // Slide 1 (Roff): 2s
-        // Slide 2 (Fevicol): 2s
-        // Slide 3 (Dr. Fixit): 30s
-        let duration = 2000;
-        if (currentSlide === 0) duration = 2000;
-        if (currentSlide === 1) duration = 2000;
-        if (currentSlide === 2) duration = 2000;
-        if (currentSlide === 3) duration = 3000;
+        let duration = 5000;
+        if (currentSlide === 0) duration = 7000; // Main slide longer
 
         const timer = setTimeout(() => {
-            setCurrentSlide((prev) => (prev + 1) % 4);
+            setCurrentSlide((prev) => (prev + 1) % SLIDES_COUNT);
         }, duration);
 
         return () => clearTimeout(timer);
     }, [currentSlide]);
 
-    const handleWhatsApp = () => {
-        const message = encodeURIComponent("Hi! I want to know more about your products.");
-        window.open(`https://wa.me/${storeInfo.whatsapp}?text=${message}`, '_blank');
-    };
-
-    const handleAddToCart = (product: typeof roffProduct) => {
-        if (product) {
-            addToCart(product);
-            toast.success(`${product.name} added to cart!`);
-        }
-    };
-
     return (
-        <section className="relative bg-gradient-hero text-primary-foreground min-h-[85vh] flex items-center overflow-hidden transition-all duration-1000">
+        <section className="relative bg-foreground text-background min-h-[90vh] flex items-center overflow-hidden">
+            {/* Ambient Background */}
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-accent/20 via-foreground to-foreground opacity-30" />
+
             {/* Grid overlay */}
-            <div className="absolute inset-0 grid-pattern opacity-5" />
+            <div className="absolute inset-0 grid-pattern opacity-[0.03]" />
 
-            {/* Diagonal accent */}
-            <div className="absolute bottom-0 right-0 w-1/3 h-full bg-accent/10 -skew-x-12 translate-x-1/2" />
+            {/* Dynamic Content */}
+            <div className="container relative z-10 py-20 h-full flex flex-col justify-center">
 
-            {/* Animated accent bar */}
-            <div className="absolute left-0 top-1/4 w-2 h-32 bg-gradient-accent animate-pulse-glow" />
+                {/* Slide 0: Ambika Main Store Branding */}
+                <div className={`transition-all duration-1000 absolute inset-0 flex items-center justify-center ${currentSlide === 0 ? 'opacity-100 scale-100 z-10' : 'opacity-0 scale-95 z-0 pointer-events-none'}`}>
+                    <div className="container grid lg:grid-cols-2 gap-12 items-center">
+                        <div className="space-y-8">
+                            <span className="inline-block py-1 px-3 rounded-full bg-accent/20 text-accent text-sm font-semibold tracking-wider uppercase border border-accent/20 animate-fade-up">Trusted Since 2010</span>
+                            <h1 className="text-5xl md:text-7xl lg:text-8xl font-display leading-[0.9] text-white animate-fade-up animate-delay-100">
+                                AMBIKA<br />
+                                <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-orange-500">HARDWARE</span>
+                            </h1>
 
-            {/* Content Container */}
-            <div className="container relative z-10 py-20">
+                            <p className="text-xl text-white/70 max-w-lg font-light animate-fade-up animate-delay-200">
+                                Building foundations with premium quality materials. The one-stop destination for plywood, laminates, and fittings.
+                            </p>
 
-                {/* Slide 1: Main Store Branding */}
-                <div className={`grid lg:grid-cols-2 gap-12 items-center transition-opacity duration-1000 absolute inset-0 w-full h-full px-4 md:px-8 lg:px-16 ${currentSlide === 0 ? 'opacity-100 relative z-10 pointer-events-auto' : 'opacity-0 z-0 pointer-events-none absolute'}`}>
-                    {currentSlide === 0 && (
-                        <>
-                            <div className="space-y-8">
-                                {/* Badge */}
-                                <div
-                                    className="inline-flex items-center gap-2 px-4 py-2 bg-accent/20 border border-accent/30 rounded-full animate-fade-up"
-                                    style={{ animationDelay: '100ms' }}
-                                >
-                                    <Wrench className="h-4 w-4 text-accent" />
-                                    <span className="text-sm font-medium text-accent">Since 1995 • Trusted by 10,000+ Customers</span>
-                                </div>
-
-                                <h1
-                                    className="text-4xl md:text-6xl lg:text-7xl font-display leading-none animate-fade-up"
-                                    style={{ animationDelay: '200ms' }}
-                                >
-                                    Ambika
-                                    <br />
-                                    <span className="text-gradient">Hardware</span>
-                                    <br />
-                                    & Plywood
-                                </h1>
-
-                                <p
-                                    className="text-xl md:text-2xl opacity-80 max-w-lg font-body animate-fade-up"
-                                    style={{ animationDelay: '300ms' }}
-                                >
-                                    {storeInfo.tagline}
-                                </p>
-
-                                <div
-                                    className="flex gap-4 pt-4 animate-fade-up"
-                                    style={{ animationDelay: '400ms' }}
-                                >
-                                    <Link to="/products">
-                                        <Button size="lg" className="bg-gradient-accent text-accent-foreground font-bold px-6 py-4 shadow-accent hover:scale-105 transition-transform">
-                                            View Products
-                                            <ArrowRight className="ml-2 h-5 w-5" />
-                                        </Button>
-                                    </Link>
-                                    <Button
-                                        size="lg"
-                                        onClick={handleWhatsApp}
-                                        className="bg-[#25D366] hover:bg-[#128C7E] text-white font-bold px-6 py-4 transition-all border-none shadow-lg"
-                                    >
-                                        <MessageCircle className="mr-2 h-5 w-5" />
-                                        WhatsApp Us
+                            <div className="flex gap-4 pt-4 animate-fade-up animate-delay-300">
+                                <Link to="/products">
+                                    <Button size="lg" className="bg-accent text-foreground hover:bg-accent/90 text-lg px-8 py-6 rounded-full font-bold">
+                                        Explore Collection
                                     </Button>
-                                </div>
-
-                                {/* Stats */}
-                                <div
-                                    className="flex gap-8 pt-8 animate-fade-up"
-                                    style={{ animationDelay: '500ms' }}
-                                >
-                                    {[
-                                        { value: "25+", label: "Years Experience" },
-                                        { value: "500+", label: "Products" },
-                                        { value: "10K+", label: "Happy Customers" },
-                                    ].map((stat, i) => (
-                                        <div key={i} className="text-center">
-                                            <div className="text-3xl md:text-4xl font-display text-accent">{stat.value}</div>
-                                            <div className="text-sm opacity-60">{stat.label}</div>
-                                        </div>
-                                    ))}
-                                </div>
+                                </Link>
+                                <a href={`tel:${storeInfo.phone}`}>
+                                    <Button variant="outline" size="lg" className="bg-transparent text-white border-white/20 hover:bg-white/10 text-lg px-8 py-6 rounded-full">
+                                        Contact Us
+                                    </Button>
+                                </a>
                             </div>
-
-                            {/* Hero Image/Visual */}
-                            <div
-                                className="hidden lg:block animate-slide-in-right mt-24"
-                                style={{ animationDelay: '600ms' }}
-                            >
-                                <div className="relative">
-                                    {/* Main image container */}
-                                    <div className="aspect-square bg-gradient-to-br from-accent/20 to-transparent rounded-t-3xl overflow-hidden border border-accent/20">
-                                        <img
-                                            src="https://images.unsplash.com/photo-1504148455328-c376907d081c?w=800&h=800&fit=crop"
-                                            alt="Hardware Tools"
-                                            className="w-full h-full object-cover mix-blend-luminosity opacity-60"
-                                        />
-                                        <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-transparent to-transparent" />
-                                    </div>
-                                </div>
+                        </div>
+                        {/* Abstract Visual */}
+                        <div className="hidden lg:block relative animate-float justify-self-center">
+                            <div className="glass-panel p-6 rounded-3xl rotate-3 hover:rotate-0 transition-transform duration-500 max-w-md bg-white/5 border border-white/10 backdrop-blur-sm">
+                                <img src="/ambika-logo.png" alt="Ambika Logo" className="w-full object-contain drop-shadow-2xl rounded-2xl" />
                             </div>
-                        </>
-                    )}
+                        </div>
+                    </div>
                 </div>
 
-
-                {/* Slide 2: Roff T01 Tile Adhesive */}
-                <div className={`grid lg:grid-cols-2 gap-12 items-center transition-opacity duration-1000 absolute inset-0 w-full h-full px-4 md:px-8 lg:px-16 ${currentSlide === 1 ? 'opacity-100 relative z-10 pointer-events-auto' : 'opacity-0 z-0 pointer-events-none absolute'}`}>
-                    {currentSlide === 1 && (
-                        <>
-                            <div className="space-y-8">
-                                <h1
-                                    className="text-4xl md:text-6xl lg:text-7xl font-display leading-none text-white animate-fade-up"
-                                    style={{ animationDelay: '100ms' }}
-                                >
-                                    Roff T01 Tile Adhesive
-                                </h1>
-
-                                <p
-                                    className="text-xl md:text-2xl opacity-80 max-w-lg font-body animate-fade-up"
-                                    style={{ animationDelay: '200ms' }}
-                                >
-                                    High-strength cement-based adhesive for new construction
-                                </p>
-
-                                <div className="space-y-4 animate-fade-up" style={{ animationDelay: '300ms' }}>
-                                    <div className="flex items-center gap-3">
-                                        <CheckCircle2 className="h-6 w-6 text-[#1b4d3e] bg-white rounded-full" />
-                                        <span className="text-lg">Ideal for ceramic tiles on floor and wall</span>
-                                    </div>
-                                    <div className="flex items-center gap-3">
-                                        <CheckCircle2 className="h-6 w-6 text-[#1b4d3e] bg-white rounded-full" />
-                                        <span className="text-lg">Strong bonding strength</span>
-                                    </div>
-                                    <div className="flex items-center gap-3">
-                                        <CheckCircle2 className="h-6 w-6 text-[#1b4d3e] bg-white rounded-full" />
-                                        <span className="text-lg">Suitable for new construction</span>
-                                    </div>
-                                </div>
-
-                                <div
-                                    className="flex gap-4 pt-4 animate-fade-up"
-                                    style={{ animationDelay: '400ms' }}
-                                >
-                                    <Link to="/products">
-                                        <Button size="lg" className="bg-[#e67e22] hover:bg-[#d35400] text-white font-bold px-6 py-3 shadow-lg border-none">
-                                            View Products
-                                        </Button>
-                                    </Link>
-                                    <Button
-                                        size="lg"
-                                        onClick={() => handleAddToCart(roffProduct)}
-                                        className="bg-[#27ae60] hover:bg-[#2ecc71] text-white font-bold px-6 py-3 shadow-lg border-none"
-                                    >
-                                        <ShoppingCart className="mr-2 h-5 w-5" />
-                                        Add to Cart
-                                    </Button>
-                                    <a href={`tel:${storeInfo.phone}`}>
-                                        <Button
-                                            size="lg"
-                                            className="bg-[#c0392b] hover:bg-[#e74c3c] text-white font-bold px-6 py-3 shadow-lg border-none"
-                                        >
-                                            Call Now
-                                        </Button>
-                                    </a>
-                                </div>
+                {/* Slide 1: Astral Pipes */}
+                <div className={`transition-all duration-1000 absolute inset-0 flex items-center justify-center ${currentSlide === 1 ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'}`}>
+                    <div className="container grid lg:grid-cols-2 gap-12 items-center">
+                        <div className="space-y-6">
+                            <h1 className="text-6xl md:text-7xl lg:text-8xl font-display leading-none text-white">
+                                ASTRAL<br />
+                                <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-500">PIPES</span>
+                            </h1>
+                            <p className="text-2xl text-white/80 font-light">India's No. 1 Plumbing Solution</p>
+                            <ul className="space-y-2 text-white/60">
+                                {['Leak-proof Technology', 'Advance CPVC Materials', 'Lifetime Durability'].map((item) => (
+                                    <li key={item} className="flex items-center gap-2"><CheckCircle2 className="text-emerald-400 h-5 w-5" /> {item}</li>
+                                ))}
+                            </ul>
+                            <div className="flex gap-4 pt-4">
+                                <Button className="bg-emerald-500 text-white hover:bg-emerald-600 rounded-full px-8 py-6 text-lg">View Products</Button>
                             </div>
-
-                            {/* Product Image */}
-                            <div
-                                className="hidden lg:block animate-slide-in-right mt-12 flex justify-center"
-                                style={{ animationDelay: '500ms' }}
-                            >
-                                <div className="relative p-8 bg-white/5 rounded-3xl border border-white/10">
-                                    <div className="aspect-[3/4] max-h-[600px] w-full flex items-center justify-center bg-white rounded-xl overflow-hidden shadow-2xl">
-                                        <img
-                                            src="/roff-adhesive.png"
-                                            alt="Roff T01 Tile Adhesive"
-                                            className="w-full h-full object-contain p-4 group-hover:scale-105 transition-transform duration-500"
-                                        />
-                                    </div>
-                                </div>
+                        </div>
+                        <div className="hidden lg:flex justify-center">
+                            <div className="relative group max-w-md w-full p-6 bg-white/5 border border-white/10 backdrop-blur-sm rounded-3xl">
+                                <div className="absolute inset-0 bg-emerald-500/20 blur-3xl rounded-full opacity-50" />
+                                <img src="/astral-pipes.png" alt="Astral" className="relative z-10 w-full object-contain animate-float rounded-xl" />
                             </div>
-                        </>
-                    )}
+                        </div>
+                    </div>
                 </div>
 
-                {/* Slide 3: Fevicol SH */}
-                <div className={`grid lg:grid-cols-2 gap-12 items-center transition-opacity duration-1000 absolute inset-0 w-full h-full px-4 md:px-8 lg:px-16 ${currentSlide === 2 ? 'opacity-100 relative z-10 pointer-events-auto' : 'opacity-0 z-0 pointer-events-none absolute'}`}>
-                    {currentSlide === 2 && (
-                        <>
-                            <div className="space-y-8">
-                                <h1
-                                    className="text-4xl md:text-6xl lg:text-7xl font-display leading-none text-white animate-fade-up"
-                                    style={{ animationDelay: '100ms' }}
-                                >
-                                    Fevicol SH – Synthetic
-                                    <br />
-                                    Resin Adhesive
-                                </h1>
-
-                                <p
-                                    className="text-xl md:text-2xl opacity-80 max-w-lg font-body animate-fade-up"
-                                    style={{ animationDelay: '200ms' }}
-                                >
-                                    High-quality synthetic resin adhesive for plywood, laminate, MDF and woodworking applications
-                                </p>
-
-                                <div className="space-y-4 animate-fade-up" style={{ animationDelay: '300ms' }}>
-                                    <div className="flex items-center gap-3">
-                                        <CheckCircle2 className="h-6 w-6 text-[#f39c12] bg-white rounded-full" />
-                                        <span className="text-lg">Strong and durable bonding</span>
-                                    </div>
-                                    <div className="flex items-center gap-3">
-                                        <CheckCircle2 className="h-6 w-6 text-[#f39c12] bg-white rounded-full" />
-                                        <span className="text-lg">Trusted by carpenters construction</span>
-                                    </div>
-                                    <div className="flex items-center gap-3">
-                                        <CheckCircle2 className="h-6 w-6 text-[#f39c12] bg-white rounded-full" />
-                                        <span className="text-lg">Smooth application</span>
-                                    </div>
-                                </div>
-
-                                <div
-                                    className="flex gap-4 pt-4 animate-fade-up"
-                                    style={{ animationDelay: '400ms' }}
-                                >
-                                    <Link to="/products">
-                                        <Button size="lg" className="bg-[#e67e22] hover:bg-[#d35400] text-white font-bold px-6 py-3 shadow-lg border-none">
-                                            View Products
-                                        </Button>
-                                    </Link>
-                                    <Button
-                                        size="lg"
-                                        onClick={() => handleAddToCart(fevicolProduct)}
-                                        className="bg-[#27ae60] hover:bg-[#2ecc71] text-white font-bold px-6 py-3 shadow-lg border-none"
-                                    >
-                                        <ShoppingCart className="mr-2 h-5 w-5" />
-                                        Add to Cart
-                                    </Button>
-                                    <a href={`tel:${storeInfo.phone}`}>
-                                        <Button
-                                            size="lg"
-                                            className="bg-[#c0392b] hover:bg-[#e74c3c] text-white font-bold px-6 py-3 shadow-lg border-none"
-                                        >
-                                            Call Now
-                                        </Button>
-                                    </a>
-                                </div>
+                {/* Slide 2: Finolex */}
+                <div className={`transition-all duration-1000 absolute inset-0 flex items-center justify-center ${currentSlide === 2 ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'}`}>
+                    <div className="container grid lg:grid-cols-2 gap-12 items-center">
+                        <div className="space-y-6">
+                            <h1 className="text-6xl md:text-7xl lg:text-8xl font-display leading-none text-white">
+                                FINOLEX<br />
+                                <span className="text-[#00aeef]">PVC</span>
+                            </h1>
+                            <p className="text-2xl text-white/80 font-light">Generations of Trust</p>
+                            <div className="flex gap-4 pt-4">
+                                <Button className="bg-[#00aeef] text-white hover:brightness-110 rounded-full px-8 py-6 text-lg">Check Pricing</Button>
                             </div>
-
-                            {/* Product Image */}
-                            <div
-                                className="hidden lg:block animate-slide-in-right mt-12 flex justify-center"
-                                style={{ animationDelay: '500ms' }}
-                            >
-                                <div className="relative p-8 bg-white/5 rounded-3xl border border-white/10">
-                                    <div className="aspect-[3/4] max-h-[600px] w-full flex items-center justify-center bg-white rounded-xl overflow-hidden shadow-2xl">
-                                        <img
-                                            src="/fevicol-sh.png"
-                                            alt="Fevicol SH"
-                                            className="w-full h-full object-contain p-4 group-hover:scale-105 transition-transform duration-500"
-                                        />
-                                    </div>
-                                </div>
+                        </div>
+                        <div className="hidden lg:flex justify-center">
+                            <div className="relative group max-w-md w-full p-6 bg-white/5 border border-white/10 backdrop-blur-sm rounded-3xl">
+                                <div className="absolute inset-0 bg-[#00aeef]/20 blur-3xl rounded-full opacity-50" />
+                                <img src="/finolex-pipes.png" alt="Finolex" className="relative z-10 w-full object-contain animate-float rounded-xl" />
                             </div>
-                        </>
-                    )}
+                        </div>
+                    </div>
                 </div>
 
-                {/* Slide 3: Dr. Fixit */}
-                <div className={`grid lg:grid-cols-2 gap-12 items-center transition-opacity duration-1000 absolute inset-0 w-full h-full px-4 md:px-8 lg:px-16 ${currentSlide === 3 ? 'opacity-100 relative z-10 pointer-events-auto' : 'opacity-0 z-0 pointer-events-none absolute'}`}>
-                    {currentSlide === 3 && (
-                        <>
-                            <div className="space-y-8">
-                                <h1
-                                    className="text-4xl md:text-6xl lg:text-7xl font-display leading-none text-white animate-fade-up"
-                                    style={{ animationDelay: '100ms' }}
-                                >
-                                    Dr. Fixit 201 –
-                                    <br />
-                                    Crack-X Paste
-                                </h1>
-
-                                <p
-                                    className="text-xl md:text-2xl opacity-80 max-w-lg font-body animate-fade-up"
-                                    style={{ animationDelay: '200ms' }}
-                                >
-                                    Ready-to-use crack filler paste
-                                </p>
-
-                                <div className="space-y-4 animate-fade-up" style={{ animationDelay: '300ms' }}>
-                                    <div className="flex items-center gap-3">
-                                        <CheckCircle2 className="h-6 w-6 text-[#f39c12] bg-white rounded-full" />
-                                        <span className="text-lg">Ready to use formula</span>
-                                    </div>
-                                    <div className="flex items-center gap-3">
-                                        <CheckCircle2 className="h-6 w-6 text-[#f39c12] bg-white rounded-full" />
-                                        <span className="text-lg">High strength crack filling & plaster</span>
-                                    </div>
-                                    <div className="flex items-center gap-3">
-                                        <CheckCircle2 className="h-6 w-6 text-[#f39c12] bg-white rounded-full" />
-                                        <span className="text-lg">Smooth and easy application</span>
-                                    </div>
-                                </div>
-
-                                <div
-                                    className="flex gap-4 pt-4 animate-fade-up"
-                                    style={{ animationDelay: '400ms' }}
-                                >
-                                    <Link to="/products">
-                                        <Button size="lg" className="bg-[#e67e22] hover:bg-[#d35400] text-white font-bold px-6 py-3 shadow-lg border-none">
-                                            View Products
-                                        </Button>
-                                    </Link>
-                                    <Button
-                                        size="lg"
-                                        onClick={() => handleAddToCart(drFixitProduct)}
-                                        className="bg-[#27ae60] hover:bg-[#2ecc71] text-white font-bold px-6 py-3 shadow-lg border-none"
-                                    >
-                                        <ShoppingCart className="mr-2 h-5 w-5" />
-                                        Add to Cart
-                                    </Button>
-                                    <a href={`tel:${storeInfo.phone}`}>
-                                        <Button
-                                            size="lg"
-                                            className="bg-[#c0392b] hover:bg-[#e74c3c] text-white font-bold px-6 py-3 shadow-lg border-none"
-                                        >
-                                            Call Now
-                                        </Button>
-                                    </a>
-                                </div>
+                {/* Slide 3: Plywood */}
+                <div className={`transition-all duration-1000 absolute inset-0 flex items-center justify-center ${currentSlide === 3 ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'}`}>
+                    <div className="container grid lg:grid-cols-2 gap-12 items-center">
+                        <div className="space-y-6">
+                            <h1 className="text-6xl md:text-7xl lg:text-8xl font-display leading-none text-white">
+                                PREMIUM<br />
+                                <span className="text-[#deb887]">PLYWOOD</span>
+                            </h1>
+                            <p className="text-2xl text-white/80 font-light">Furniture that lasts forever.</p>
+                            <div className="flex gap-4 pt-4">
+                                <Button className="bg-[#deb887] text-black hover:brightness-110 rounded-full px-8 py-6 text-lg">Browse Sheets</Button>
                             </div>
-
-                            {/* Product Image */}
-                            <div
-                                className="hidden lg:block animate-slide-in-right mt-12 flex justify-center"
-                                style={{ animationDelay: '500ms' }}
-                            >
-                                <div className="relative p-8 bg-white/5 rounded-3xl border border-white/10">
-                                    <div className="aspect-[3/4] max-h-[600px] w-full flex items-center justify-center bg-white rounded-xl overflow-hidden shadow-2xl">
-                                        <img
-                                            src="/dr-fixit.png"
-                                            alt="Dr. Fixit 201"
-                                            className="w-full h-full object-contain p-4 group-hover:scale-105 transition-transform duration-500"
-                                        />
-                                    </div>
-                                </div>
+                        </div>
+                        <div className="hidden lg:flex justify-center">
+                            <div className="relative group max-w-md w-full p-6 bg-white/5 border border-white/10 backdrop-blur-sm rounded-3xl">
+                                <div className="absolute inset-0 bg-[#deb887]/20 blur-3xl rounded-full opacity-50" />
+                                <img src="/plywood.jpg" alt="Plywood" className="relative z-10 w-full object-cover animate-float rounded-xl shadow-2xl rotate-2 hover:rotate-0 transition-transform duration-500" />
                             </div>
-                        </>
-                    )}
+                        </div>
+                    </div>
                 </div>
+
+                {/* Slide 4: Dr. Fixit */}
+                <div className={`transition-all duration-1000 absolute inset-0 flex items-center justify-center ${currentSlide === 4 ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'}`}>
+                    <div className="container grid lg:grid-cols-2 gap-12 items-center">
+                        <div className="space-y-6 lg:pr-12">
+                            <h1 className="text-6xl md:text-7xl lg:text-8xl font-display leading-none text-white uppercase">
+                                DR. FIXIT<br />
+                                <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 to-yellow-500">EXPERT</span>
+                            </h1>
+                            <p className="text-2xl text-white/80 font-light">Complete Waterproofing Solutions</p>
+                            <div className="flex gap-4 pt-4">
+                                <Button className="bg-yellow-400 text-black hover:brightness-110 rounded-full px-8 py-6 text-lg">Get Solutions</Button>
+                            </div>
+                        </div>
+                        <div className="hidden lg:flex justify-center">
+                            <div className="relative group max-w-md w-full p-6 bg-white/5 border border-white/10 backdrop-blur-sm rounded-3xl">
+                                <div className="absolute inset-0 bg-yellow-400/20 blur-3xl rounded-full opacity-50" />
+                                <img src="/dr-fixit-brand.png" alt="Dr Fixit" className="relative z-10 w-full object-contain animate-float rounded-xl" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {/* Slide 5: DongCheng */}
+                <div className={`transition-all duration-1000 absolute inset-0 flex items-center justify-center ${currentSlide === 5 ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'}`}>
+                    <div className="container grid lg:grid-cols-2 gap-12 items-center">
+                        <div className="space-y-6">
+                            <h1 className="text-6xl md:text-7xl lg:text-8xl font-display leading-none text-white">
+                                DONGCHENG<br />
+                                <span className="text-blue-600">TOOLS</span>
+                            </h1>
+                            <p className="text-2xl text-white/80 font-light">Industrial Grade Power Tools</p>
+                            <div className="flex gap-4 pt-4">
+                                <Button className="bg-blue-600 text-white hover:brightness-110 rounded-full px-8 py-6 text-lg">Shop Tools</Button>
+                            </div>
+                        </div>
+                        <div className="hidden lg:flex justify-center">
+                            <div className="relative group max-w-md w-full p-6 bg-white/5 border border-white/10 backdrop-blur-sm rounded-3xl">
+                                <div className="absolute inset-0 bg-blue-600/20 blur-3xl rounded-full opacity-50" />
+                                <img src="/dongcheng.png" alt="Dongcheng" className="relative z-10 w-full object-contain animate-float rounded-xl" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            {/* Slide Indicators */}
+            <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-3 z-20">
+                {[0, 1, 2, 3, 4, 5].map((idx) => (
+                    <button
+                        key={idx}
+                        onClick={() => setCurrentSlide(idx)}
+                        className={`h-1 transition-all duration-300 rounded-full ${currentSlide === idx ? 'w-8 bg-accent' : 'w-2 bg-white/20 hover:bg-white/40'}`}
+                    />
+                ))}
             </div>
         </section>
     );

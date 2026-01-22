@@ -1,14 +1,15 @@
 import { Link, useLocation } from 'react-router-dom';
 import { ShoppingCart, Menu, X, Phone, Wrench, User } from 'lucide-react';
 import { useState, useEffect } from 'react';
-import { useCart } from '@/context/CartContext';
+
 import { storeInfo } from '@/lib/data';
 import { Button } from '@/components/ui/button';
+import OfferBanner from './OfferBanner';
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const { totalItems } = useCart();
+
   const location = useLocation();
 
   useEffect(() => {
@@ -57,6 +58,9 @@ export function Header() {
         </div>
       </div>
 
+      {/* Offer Banner */}
+      <OfferBanner />
+
       {/* Main header */}
       <div className="container py-4">
         <div className="flex items-center justify-between gap-4">
@@ -96,20 +100,7 @@ export function Header() {
 
           {/* Actions */}
           <div className="flex items-center gap-3">
-            <Link to="/cart" className="relative">
-              <Button
-                variant="outline"
-                size="icon"
-                className="relative transition-all"
-              >
-                <ShoppingCart className="h-5 w-5" />
-                {totalItems > 0 && (
-                  <span className="absolute -top-2 -right-2 bg-accent text-accent-foreground text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center animate-scale-in">
-                    {totalItems}
-                  </span>
-                )}
-              </Button>
-            </Link>
+
 
             {/* User / Login */}
             {localStorage.getItem('user') ? (

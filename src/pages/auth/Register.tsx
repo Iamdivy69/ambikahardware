@@ -23,6 +23,11 @@ const Register = () => {
             return;
         }
 
+        if (!/^\d{10}$/.test(phone)) {
+            toast.error('Phone number must be exactly 10 digits');
+            return;
+        }
+
         setIsLoading(true);
 
         try {

@@ -4,7 +4,7 @@ import { storeInfo } from '@/lib/data';
 
 export function Footer() {
   return (
-    <footer className="bg-charcoal text-primary-foreground relative overflow-hidden">
+    <footer className="bg-foreground text-background relative overflow-hidden">
       {/* Grid pattern */}
       <div className="absolute inset-0 grid-pattern opacity-5" />
 
@@ -15,8 +15,8 @@ export function Footer() {
             <div className="flex items-center gap-3 mb-6">
               <img src="/logo.jpg" alt="Ambika Hardware Logo" className="w-14 h-14 rounded-xl object-contain bg-white" />
               <div>
-                <h3 className="font-display text-2xl">Ambika Hardware</h3>
-                <p className="text-sm opacity-60 font-display tracking-widest">& Plywood</p>
+                <h3 className="text-2xl font-display font-bold mb-1 text-white">Ambika Hardware</h3>
+                <p className="text-sm text-white/60 font-display tracking-widest">& Plywood</p>
               </div>
             </div>
             <p className="text-base opacity-70 leading-relaxed max-w-md mb-6">
@@ -52,7 +52,7 @@ export function Footer() {
                 <Link
                   key={link.to}
                   to={link.to}
-                  className="flex items-center gap-2 opacity-70 hover:opacity-100 hover:text-accent transition-all group"
+                  className="flex items-center gap-2 text-white/70 hover:text-accent transition-all group"
                 >
                   <span>{link.label}</span>
                   <ArrowUpRight className="h-4 w-4 opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all" />
